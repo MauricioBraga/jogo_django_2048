@@ -1,0 +1,304 @@
+/* ── Fonte ── */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+/* ── Reset e variáveis ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #faf8ef;
+  --gold:      #f9a825;
+  --brown:     #776e65;
+  --board-bg:  #bbada0;
+  --tile-bg:   #cdc1b4;
+  --white:      #fff;
+  --shadow:    0 6px 24px rgba(0,0,0,.15);
+  --radius:    12px;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--brown);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Header ── */
+header {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px 16px;
+}
+
+header h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--brown);
+  letter-spacing: -2px;
+}
+
+.score-box {
+  background: var(--board-bg);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 8px 24px;
+  text-align: center;
+  min-width: 100px;
+}
+.score-box .label { font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
+.score-box .value { font-size: 1.8rem; font-weight: 900; }
+
+/* ── Layout principal: 3 colunas ── */
+.main-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 0 32px 40px;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* ── Painel de Recordes ── */
+.ranking-panel {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 200px;
+  flex: 0 0 200px;
+}
+
+.ranking-panel h2 {
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--brown);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--board-bg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ranking-list { list-style: none; }
+
+.ranking-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f0ebe6;
+  font-size: .88rem;
+  transition: background .2s;
+}
+.ranking-list li:last-child { border-bottom: none; }
+
+.rank-pos {
+  font-weight: 900;
+  font-size: .78rem;
+  color: var(--board-bg);
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.rank-pos.top1 { color: #f9a825; }
+.rank-pos.top2 { color: #9e9e9e; }
+.rank-pos.top3 { color: #cd7f32; }
+
+.rank-name {
+  flex: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-score {
+  font-weight: 900;
+  font-size: .85rem;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.ranking-empty {
+  color: #bbb;
+  font-size: .85rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ── Tabuleiro central ── */
+.game-area {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#board {
+  width: 440px;
+  height: 440px;
+  background-color: #bbada0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.tile {
+  background-color: #cdc1b4;
+  font-size: 36px;
+  font-weight: 900;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  transition: background-color .1s ease;
+}
+
+/* Cores dos tiles — idênticas ao original */
+.x2    { background-color: #eee4da; color: #727371; }
+.x4    { background-color: #ece0ca; color: #727371; }
+.x8    { background-color: #f4b17a; color: white; }
+.x16   { background-color: #f59575; color: white; }
+.x32   { background-color: #f57c5f; color: white; }
+.x64   { background-color: #f65d3b; color: white; }
+.x128  { background-color: #edce71; color: white; font-size: 28px; }
+.x256  { background-color: #edcc63; color: white; font-size: 28px; }
+.x512  { background-color: #edc651; color: white; font-size: 28px; }
+.x1024 { background-color: #eec744; color: white; font-size: 22px; }
+.x2048 { background-color: #ecc230; color: white; font-size: 22px; }
+.x4096 { background-color: #fe3d3d; color: white; font-size: 22px; }
+.x8192 { background-color: #ff2020; color: white; font-size: 20px; }
+
+/* ── Instrução ── */
+#instrucao {
+  font-size: .85rem;
+  color: var(--board-bg);
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-align: center;
+  min-height: 22px;
+}
+
+#instrucao.game-over-msg {
+  color: #e53935;
+  font-size: 1.1rem;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: .5; }
+}
+
+/* ── Painel direito ── */
+.side-panel {
+  flex: 0 0 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.btn-nova-partida {
+  background: var(--gold);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(249,168,37,.4);
+  letter-spacing: .5px;
+  transition: transform .15s, box-shadow .15s, background .15s;
+  text-transform: uppercase;
+}
+.btn-nova-partida:hover  { background: #f57f17; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249,168,37,.5); }
+.btn-nova-partida:active { transform: translateY(0); }
+
+.hint-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  font-size: .78rem;
+  color: #9e9e9e;
+  line-height: 1.6;
+}
+.hint-card strong { color: var(--brown); }
+
+/* ── Modal de Recorde ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 36px 40px;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  text-align: center;
+  transform: scale(.9);
+  transition: transform .3s;
+}
+.modal-overlay.show .modal { transform: scale(1); }
+
+.modal .trophy { font-size: 3rem; margin-bottom: 8px; }
+.modal h2 { font-size: 1.6rem; font-weight: 900; color: var(--brown); margin-bottom: 6px; }
+.modal p  { color: #9e9e9e; font-size: .92rem; margin-bottom: 20px; }
+.modal p strong { color: var(--gold); font-size: 1.1rem; }
+
+.modal input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--board-bg);
+  border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color .2s;
+  margin-bottom: 16px;
+}
+.modal input[type="text"]:focus { border-color: var(--gold); }
+
+.btn-salvar {
+  background: var(--gold);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 32px;
+  cursor: pointer;
+  width: 100%;
+  transition: background .2s, transform .15s;
+}
+.btn-salvar:hover { background: #f57f17; transform: translateY(-1px); }

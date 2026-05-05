@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'game/css/style.css' %}">
+</head>
+<body>
+
+  <!-- ── Cabeçalho ── -->
+  <header>
+    <h1>2048</h1>
+    <div class="score-box">
+      <div class="label">Pontuação</div>
+      <div class="value" id="score">0</div>
+    </div>
+  </header>
+
+  <!-- ── Layout principal ── -->
+  <div class="main-layout">
+
+    <!-- Coluna esquerda: Ranking -->
+    <aside class="ranking-panel">
+      <h2>🏆 Recordes</h2>
+      <ul class="ranking-list" id="ranking-lista">
+        {% if recordes %}
+          {% for rec in recordes %}
+          <li>
+            <span class="rank-pos {% if forloop.counter == 1 %}top1{% elif forloop.counter == 2 %}top2{% elif forloop.counter == 3 %}top3{% endif %}">
+              {{ forloop.counter }}º
+            </span>
+            <span class="rank-name">{{ rec.nome }}</span>
+            <span class="rank-score">{{ rec.pontuacao }}</span>
+          </li>
+          {% endfor %}
+        {% else %}
+          <li class="ranking-empty">Nenhum recorde ainda</li>
+        {% endif %}
+      </ul>
+    </aside>
+
+    <!-- Coluna central: Tabuleiro -->
+    <section class="game-area">
+      <div id="board"></div>
+      <p id="instrucao">Use as teclas esquerda, direita, cima ou baixo para fazer uma jogada</p>
+    </section>
+
+    <!-- Coluna direita: Ações -->
+    <aside class="side-panel">
+      <button class="btn-nova-partida" onclick="novaPartida()">
+        ▶ Nova Partida
+      </button>
+      <div class="hint-card">
+        <strong>Como jogar:</strong><br>
+        Use as <strong>setas</strong> do teclado para mover as peças.<br><br>
+        Junte peças iguais para dobrar seus valores.<br><br>
+        Chegue ao <strong>2048!</strong>
+      </div>
+    </aside>
+
+  </div><!-- /main-layout -->
+
+  <!-- ── Modal: Novo Recorde ── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="trophy">🏆</div>
+      <h2>Novo Recorde!</h2>
+      <p>
+        Você ficou em <strong id="modal-posicao"></strong> com
+        <strong id="modal-score"></strong> pontos!<br>
+        Digite seu nome para entrar no ranking.
+      </p>
+      <input
+        type="text"
+        id="input-nome"
+        placeholder="Seu nome..."
+        maxlength="50"
+        autocomplete="off"
+      >
+      <button class="btn-salvar" onclick="salvarRecorde()">
+        Salvar no Ranking
+      </button>
+    </div>
+  </div>
+
+  <script src="{% static 'game/js/2048.js' %}"></script>
+</body>
+</html>
